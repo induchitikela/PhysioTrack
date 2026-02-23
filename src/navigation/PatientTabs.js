@@ -1,13 +1,20 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
-import { PatientHomeScreen } from '../screens/PatientHomeScreen';
+import { PatientHomeStack } from './PatientHomeStack';
 import { ProgressScreen } from '../screens/ProgressScreen';
 import { ResumeScreen } from '../screens/ResumeScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { TabBarIcon } from '../components/TabBarIcon';
 
 const Tab = createBottomTabNavigator();
+
+const homeIcon = ({ focused }) => <TabBarIcon label="Home" focused={focused} />;
+const progressIcon = ({ focused }) => (
+  <TabBarIcon label="Progress" focused={focused} />
+);
+const resumeIcon = ({ focused }) => <TabBarIcon label="Resume" focused={focused} />;
+const profileIcon = ({ focused }) => <TabBarIcon label="Profile" focused={focused} />;
 
 export function PatientTabs() {
   return (
@@ -24,12 +31,10 @@ export function PatientTabs() {
     >
       <Tab.Screen
         name="PatientHome"
-        component={PatientHomeScreen}
+        component={PatientHomeStack}
         options={{
           title: 'Home',
-          tabBarIcon: ({ focused }) => (
-            <TabBarIcon label="Home" focused={focused} />
-          ),
+          tabBarIcon: homeIcon,
         }}
       />
       <Tab.Screen
@@ -37,9 +42,7 @@ export function PatientTabs() {
         component={ProgressScreen}
         options={{
           title: 'Progress',
-          tabBarIcon: ({ focused }) => (
-            <TabBarIcon label="Progress" focused={focused} />
-          ),
+          tabBarIcon: progressIcon,
         }}
       />
       <Tab.Screen
@@ -47,9 +50,7 @@ export function PatientTabs() {
         component={ResumeScreen}
         options={{
           title: 'Resume',
-          tabBarIcon: ({ focused }) => (
-            <TabBarIcon label="Resume" focused={focused} />
-          ),
+          tabBarIcon: resumeIcon,
         }}
       />
       <Tab.Screen
@@ -57,9 +58,7 @@ export function PatientTabs() {
         component={ProfileScreen}
         options={{
           title: 'Profile',
-          tabBarIcon: ({ focused }) => (
-            <TabBarIcon label="Profile" focused={focused} />
-          ),
+          tabBarIcon: profileIcon,
         }}
       />
     </Tab.Navigator>

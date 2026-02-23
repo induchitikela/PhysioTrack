@@ -36,6 +36,10 @@ export function WorkoutProvider({ children }) {
     );
   };
 
+  const updateSession = (sessionId, updates) => {
+    setSessions(prev => prev.map(s => (s.id === sessionId ? { ...s, ...updates } : s)));
+  };
+
   const updateWorkoutPlan = updated => {
     setWorkouts(updated);
   };
@@ -46,6 +50,7 @@ export function WorkoutProvider({ children }) {
       sessions,
       startSession,
       completeSession,
+      updateSession,
       updateWorkoutPlan,
     }),
     [workouts, sessions],
