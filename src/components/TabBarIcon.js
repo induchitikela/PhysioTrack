@@ -5,7 +5,7 @@ import { radius, themeFor } from '../utils/theme';
 
 const glyphs = {
   Home: 'H',
-  Progress: 'P',
+  History: 'Hi',
   Resume: 'R',
   Profile: 'U',
 };

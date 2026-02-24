@@ -5,7 +5,7 @@ import { PatientHomeScreen } from '../screens/PatientHomeScreen';
 import { WorkoutsListScreen } from '../screens/WorkoutsListScreen';
 import { WorkoutSessionScreen } from '../screens/WorkoutSessionScreen';
 import { WorkoutCalendarScreen } from '../screens/WorkoutCalendarScreen';
-import { WorkoutHistoryScreen } from '../screens/WorkoutHistoryScreen';
+
 
 const Stack = createNativeStackNavigator();
 
@@ -35,11 +35,6 @@ export function PatientHomeStack() {
         name="WorkoutCalendar"
         component={WorkoutCalendarScreen}
         options={{ title: 'Workout Calendar' }}
-      />
-      <Stack.Screen
-        name="WorkoutHistory"
-        component={WorkoutHistoryScreen}
-        options={{ title: 'Workout History' }}
       />
     </Stack.Navigator>
   );

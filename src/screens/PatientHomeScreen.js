@@ -54,12 +54,6 @@ export function PatientHomeScreen({ navigation }) {
         />
         <NavCard
           scheme={scheme}
-          title="Workout History"
-          subtitle="See completed sessions"
-          onPress={() => navigation.navigate('WorkoutHistory')}
-        />
-        <NavCard
-          scheme={scheme}
           title="Workout Calendar"
           subtitle="Monthly overview"
           onPress={() => navigation.navigate('WorkoutCalendar')}

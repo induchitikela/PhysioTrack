@@ -2,7 +2,7 @@ import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 import { PatientHomeStack } from './PatientHomeStack';
-import { ProgressScreen } from '../screens/ProgressScreen';
+import { HistoryScreen } from '../screens/HistoryScreen';
 import { ResumeScreen } from '../screens/ResumeScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { TabBarIcon } from '../components/TabBarIcon';
@@ -37,14 +37,11 @@ export function PatientTabs() {
           tabBarIcon: homeIcon,
         }}
       />
-      <Tab.Screen
-        name="Progress"
-        component={ProgressScreen}
-        options={{
-          title: 'Progress',
-          tabBarIcon: progressIcon,
-        }}
-      />
+      <Tab.Screen name="History" component={HistoryScreen}
+      options={{
+        title: 'History',
+        tabBarIcon: progressIcon,
+      }} />
       <Tab.Screen
         name="Resume"
         component={ResumeScreen}
