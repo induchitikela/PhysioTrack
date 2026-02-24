@@ -1,3 +1,4 @@
+import { hospitals } from '../data/mockData';
 import React, { useMemo } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 
@@ -14,6 +15,14 @@ export function DoctorDashboardScreen({ navigation }) {
   const t = themeFor(scheme);
   const { user: doctor, logout } = useAuth();
   const { patients, setSelectedPatientId } = usePatient();
+
+  const hospitalMap = useMemo(() => {
+  const map = {};
+  hospitals.forEach(h => {
+    map[h.id] = h.name;
+  });
+  return map;
+}, []);
 
   const myPatients = useMemo(() => {
     if (!doctor?.id) return patients;
@@ -74,6 +83,9 @@ export function DoctorDashboardScreen({ navigation }) {
                 <Text style={[styles.patientName, { color: t.text }]}>
                   {item.name}
                 </Text>
+                <Text style={[styles.patientHospital, { color: t.mutedText }]}>
+                  Hospital:{hospitalMap[item.hospitalId] || 'Unknown Hospital'}
+                </Text>
                 <Text style={[styles.patientMeta, { color: t.mutedText }]}>
                   {item.injuries?.[0] || '—'}
                 </Text>
@@ -131,6 +143,11 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '900',
   },
+  patientHospital: {
+  fontSize: 11,
+  fontWeight: '700',
+  paddingVertical: 2,
+},
   patientMeta: {
     fontSize: 11,
   },
