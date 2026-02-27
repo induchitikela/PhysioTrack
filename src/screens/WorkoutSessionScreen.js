@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, StyleSheet, Text, View } from 'react-native';
-
+import { Alert, Modal, StyleSheet, Text, View } from 'react-native';
 import { Screen } from '../components/Screen';
 import { Card } from '../components/Card';
 import { PrimaryButton } from '../components/PrimaryButton';
@@ -29,9 +28,13 @@ export function WorkoutSessionScreen({ navigation, route }) {
     [workouts, session?.workoutId],
   );
 
+ 
   const [isRunning, setIsRunning] = useState(true);
   const [elapsed, setElapsed] = useState(0);
   const [reps, setReps] = useState(0);
+  const [showFeedback, setShowFeedback] = useState(false);
+  const [feedbackText, setFeedbackText] = useState('');
+  const [accuracyScore, setAccuracyScore] = useState(0);
   const tickRef = useRef(null);
 
   useEffect(() => {
@@ -48,10 +51,10 @@ export function WorkoutSessionScreen({ navigation, route }) {
     return () => clearInterval(tickRef.current);
   }, [isRunning]);
 
-  useEffect(() => {
-    if (!sessionId) return;
-    updateSession(sessionId, { durationSeconds: elapsed, reps });
-  }, [elapsed, reps, sessionId, updateSession]);
+  //useEffect(() => {
+   // if (!sessionId) return;
+    //updateSession(sessionId, { durationSeconds: elapsed, reps });
+  //}, [elapsed, reps, sessionId, updateSession]);
 
   const handleComplete = () => {
     const accuracy = Math.max(0.5, Math.min(0.98, 0.7 + Math.random() * 0.25));
@@ -65,6 +68,27 @@ export function WorkoutSessionScreen({ navigation, route }) {
       { text: 'OK' },
     ]);
   };
+
+const generateFeedback = () => {
+  // temporary mock accuracy
+  const accuracy = Math.random() * (0.95 - 0.65) + 0.65;
+
+  let feedback = '';
+
+  if (accuracy > 0.85) {
+    feedback =
+      'Excellent posture! Your movement alignment was correct. Maintain this consistency.';
+  } else if (accuracy > 0.7) {
+    feedback =
+      'Good effort. Try keeping your knees aligned and control your movement speed.';
+  } else {
+    feedback =
+      'Your posture needs improvement. Keep your back straight and avoid inward knee movement.';
+  }
+
+  setAccuracyScore(accuracy);
+  setFeedbackText(feedback);
+};
 
   return (
     <Screen contentContainerStyle={styles.content}>
@@ -134,7 +158,32 @@ export function WorkoutSessionScreen({ navigation, route }) {
         </View>
       </Card>
 
-      <PrimaryButton scheme={scheme} title="Complete" onPress={handleComplete} />
+      <PrimaryButton scheme={scheme} title="Complete" onPress={() => {
+    generateFeedback();
+    setShowFeedback(true);
+  }} />
+
+      <Modal visible={showFeedback} transparent animationType="fade">
+  <View style={styles.modalOverlay}>
+    <View style={styles.modalCard}>
+      <Text style={styles.modalTitle}>Workout Feedback</Text>
+
+      <Text style={styles.modalAccuracy}>
+        Accuracy: {Math.round(accuracyScore * 100)}%
+      </Text>
+
+      <Text style={styles.modalText}>{feedbackText}</Text>
+
+      <PrimaryButton
+        title="Done"
+        onPress={() => {
+          setShowFeedback(false);
+          navigation.navigate('PatientTabs');
+        }}
+      />
+    </View>
+  </View>
+</Modal>
     </Screen>
   );
 }
@@ -192,5 +241,34 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 10,
   },
+  modalOverlay: {
+  flex: 1,
+  backgroundColor: 'rgba(0,0,0,0.5)',
+  justifyContent: 'center',
+  alignItems: 'center',
+},
+
+modalCard: {
+  width: '85%',
+  backgroundColor: '#fff',
+  padding: 20,
+  borderRadius: 16,
+},
+
+modalTitle: {
+  fontSize: 18,
+  fontWeight: 'bold',
+  marginBottom: 10,
+},
+
+modalAccuracy: {
+  fontSize: 16,
+  marginBottom: 10,
+},
+
+modalText: {
+  fontSize: 14,
+  marginBottom: 20,
+},
 });
 

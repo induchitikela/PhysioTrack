@@ -81,18 +81,21 @@ export const workouts = [
   },
 ];
 
+
 export const workoutSessions = [
   {
     id: 'session-1',
+    patientId: 'pat-1',   // ⭐ ADD THIS
     workoutId: 'w1',
     startedAt: '2026-02-18T08:00:00.000Z',
     completedAt: '2026-02-18T08:12:00.000Z',
     durationSeconds: 720,
     reps: 36,
-    accuracy: 0.86,
+    accuracy: 0.71,
   },
   {
     id: 'session-2',
+    patientId: 'pat-1',   // ⭐ ADD THIS
     workoutId: 'w2',
     startedAt: '2026-02-19T08:00:00.000Z',
     completedAt: '2026-02-19T08:10:00.000Z',
@@ -102,12 +105,13 @@ export const workoutSessions = [
   },
   {
     id: 'session-3',
+    patientId: 'pat-2',   // ⭐ Different patient example
     workoutId: 'w3',
     startedAt: '2026-02-21T08:00:00.000Z',
     completedAt: '2026-02-21T08:14:00.000Z',
     durationSeconds: 840,
     reps: 24,
-    accuracy: 0.8,
+    accuracy: 0.4,
   },
 ];
 

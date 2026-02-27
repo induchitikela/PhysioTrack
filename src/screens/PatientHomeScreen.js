@@ -6,7 +6,7 @@ import { Card } from '../components/Card';
 import { SectionHeader } from '../components/SectionHeader';
 import { ReminderPanel } from '../components/ReminderPanel';
 import { NavCard } from '../components/NavCard';
-import { MiniBarChart } from '../components/MiniBarChart';
+
 import { getScheme, themeFor } from '../utils/theme';
 import { usePatient } from '../context/PatientContext';
 import { useWorkouts } from '../context/WorkoutContext';
@@ -21,14 +21,18 @@ export function PatientHomeScreen({ navigation }) {
     () => getRemindersForPatient(selectedPatient?.id),
     [selectedPatient?.id, getRemindersForPatient],
   );
+    const patientSessions = useMemo(() => {
+  if (!selectedPatient) return [];
 
-  const lastValues = useMemo(() => {
-    const completed = sessions
-      .filter(s => s.completedAt && typeof s.accuracy === 'number')
-      .slice(0, 8)
-      .reverse();
-    return completed.map(s => Math.round((s.accuracy || 0) * 100));
-  }, [sessions]);
+  return sessions
+    .filter(
+      s =>
+        s.patientId === selectedPatient.id &&
+        s.completedAt &&
+        typeof s.accuracy === 'number'
+    )
+    .slice(-5); // show last 5 sessions only
+}, [sessions, selectedPatient?.id]);
 
   return (
     <Screen>
@@ -66,8 +70,45 @@ export function PatientHomeScreen({ navigation }) {
           title="Performance"
           subtitle="Recent accuracy trend"
         />
-        <MiniBarChart scheme={scheme} values={lastValues} />
-      </Card>
+        {patientSessions.length === 0 && (
+    <Text style={{ color: t.mutedText }}>
+      No completed sessions yet.
+    </Text>
+  )}
+
+  {patientSessions.map((session, index) => {
+    const percent = Math.round((session.accuracy || 0) * 100);
+
+    return (
+      <View key={index} style={styles.performanceItem}>
+        <Text style={[styles.dateText, { color: t.text }]}>
+          {new Date(session.completedAt).toLocaleDateString()}
+        </Text>
+
+        <View style={styles.barBackground}>
+          <View
+            style={[
+              styles.barFill,
+              {
+                width: `${percent}%`,
+                backgroundColor: 
+        percent >= 85
+          ? t.success
+          : percent >= 70
+          ? t.warning
+          : t.danger,
+              },
+            ]}
+          />
+        </View>
+
+        <Text style={[styles.percentText, { color: t.mutedText }]}>
+          {percent}%
+        </Text>
+      </View>
+    );
+  })}
+</Card>
     </Screen>
   );
 }
@@ -88,5 +129,30 @@ const styles = StyleSheet.create({
   navGrid: {
     gap: 12,
   },
+  performanceItem: {
+  marginBottom: 16,
+},
+
+dateText: {
+  fontSize: 12,
+  marginBottom: 4,
+},
+
+barBackground: {
+  height: 10,
+ backgroundColor:'#eee',
+  borderRadius: 6,
+  overflow: 'hidden',
+},
+
+barFill: {
+  height: 10,
+  borderRadius: 6,
+},
+
+percentText: {
+  fontSize: 11,
+  marginTop: 4,
+},
 });
 
